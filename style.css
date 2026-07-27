@@ -1,0 +1,228 @@
+@import url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Vazirmatn', sans-serif;
+}
+
+body {
+    background-color: #f8fafc;
+    color: #334155;
+    line-height: 1.7;
+    overflow-x: hidden;
+    position: relative;
+    padding: 3rem 1rem;
+}
+
+/* انیمیشن پس‌زمینه */
+.background-bubbles {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: -1;
+    overflow: hidden;
+}
+.background-bubbles li {
+    position: absolute;
+    display: block;
+    list-style: none;
+    width: 20px; height: 20px;
+    background: rgba(56, 189, 248, 0.15);
+    animation: animate 25s linear infinite;
+    bottom: -150px;
+    border-radius: 50%;
+}
+.background-bubbles li:nth-child(1) { left: 25%; width: 80px; height: 80px; animation-delay: 0s; }
+.background-bubbles li:nth-child(2) { left: 10%; width: 20px; height: 20px; animation-delay: 2s; animation-duration: 12s; }
+.background-bubbles li:nth-child(3) { left: 70%; width: 20px; height: 20px; animation-delay: 4s; }
+.background-bubbles li:nth-child(4) { left: 40%; width: 60px; height: 60px; animation-delay: 0s; animation-duration: 18s; }
+.background-bubbles li:nth-child(5) { left: 65%; width: 20px; height: 20px; animation-delay: 0s; }
+.background-bubbles li:nth-child(6) { left: 75%; width: 110px; height: 110px; animation-delay: 3s; }
+.background-bubbles li:nth-child(7) { left: 35%; width: 150px; height: 150px; animation-delay: 7s; }
+.background-bubbles li:nth-child(8) { left: 50%; width: 25px; height: 25px; animation-delay: 15s; animation-duration: 45s; }
+
+@keyframes animate {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; border-radius: 0; }
+    100% { transform: translateY(-1000px) rotate(720deg); opacity: 0; border-radius: 50%; }
+}
+
+.container {
+    max-width: 1150px;
+    margin: 0 auto;
+    display: flex;
+    gap: 2.5rem;
+    position: relative;
+    z-index: 1;
+}
+
+/* سایدبار */
+.sidebar {
+    width: 320px;
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 2.5rem 1.5rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    height: fit-content;
+    position: sticky;
+    top: 2rem;
+    border: 1px solid #e2e8f0;
+}
+
+.profile-container {
+    width: 150px; height: 150px;
+    margin: 0 auto 1.5rem;
+    border-radius: 50%;
+    padding: 5px;
+    background: linear-gradient(135deg, #0284c7, #3b82f6);
+    box-shadow: 0 10px 20px rgba(2, 132, 199, 0.2);
+}
+.profile-img {
+    width: 100%; height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #fff;
+    background: #f1f5f9;
+}
+
+.name { font-size: 1.6rem; color: #0f172a; text-align: center; margin-bottom: 0.5rem; }
+.title { font-size: 1rem; color: #0284c7; text-align: center; margin-bottom: 2rem; min-height: 24px;}
+
+.contact-info { margin-bottom: 2rem; }
+.contact-item { display: flex; align-items: center; gap: 1rem; font-size: 0.9rem; margin-bottom: 1rem; color: #475569; }
+.contact-item i { color: #0284c7; font-size: 1.1rem; width: 20px; text-align: center; }
+
+/* دکمه کارنامه چشمک زن (آبی شده) */
+.transcript-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    background: linear-gradient(135deg, #3b82f6, #0284c7); /* تغییر طیف رنگ به آبی */
+    color: white;
+    text-decoration: none;
+    padding: 1rem;
+    border-radius: 12px;
+    font-weight: bold;
+    margin-bottom: 2.5rem;
+    transition: transform 0.3s;
+    animation: pulse 2s infinite;
+    box-shadow: 0 4px 15px rgba(2, 132, 199, 0.3); /* سایه آبی */
+}
+.transcript-btn:hover { transform: translateY(-3px); }
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(2, 132, 199, 0.6); } /* افکت چشمک زن آبی */
+    70% { box-shadow: 0 0 0 15px rgba(2, 132, 199, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(2, 132, 199, 0); }
+}
+/* مهارت‌ها */
+.skills-section h3 { font-size: 1.1rem; color: #1e293b; margin-bottom: 1.2rem; display: flex; align-items: center; gap: 0.5rem; }
+.skills-section h3 i { color: #0284c7; }
+
+.skill-box { margin-bottom: 1rem; }
+.skill-name { font-size: 0.95rem; font-weight: bold; margin-bottom: 0.4rem; display: flex; justify-content: space-between; align-items: center;}
+.sub-skills { font-size: 0.75rem; color: #059669; font-weight: normal; background: #d1fae5; padding: 2px 8px; border-radius: 10px;}
+.skill-bar { width: 100%; height: 8px; background: #e2e8f0; border-radius: 4px; overflow: hidden; }
+.skill-level { height: 100%; background: linear-gradient(90deg, #3b82f6, #0284c7); border-radius: 4px; }
+
+.mt-4 { margin-top: 2rem; }
+.skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.tag { background: #f1f5f9; color: #475569; padding: 0.4rem 0.8rem; border-radius: 8px; font-size: 0.85rem; border: 1px solid #e2e8f0; }
+
+/* محتوای اصلی */
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.section {
+    background: #ffffff;
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+    border: 1px solid #e2e8f0;
+}
+
+.section-title { font-size: 1.4rem; color: #0f172a; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.8rem; }
+.section-title i { color: #0284c7; font-size: 1.8rem; }
+.text-content { font-size: 1.05rem; color: #475569; text-align: justify; }
+
+/* بخش تحصیلات */
+/* بخش تحصیلات (ویرایش شده برای لوگو) */
+.education-card { display: flex; align-items: center; gap: 1.5rem; background: #f8fafc; padding: 1.5rem; border-radius: 16px; border: 1px solid #e2e8f0; }
+
+.uni-logo { 
+    width: 100px; /* کادر بزرگتر شد */
+    height: 100px; 
+    flex-shrink: 0; 
+    background: white; 
+    border-radius: 50%; 
+    padding: 2px; /* فاصله داخلی کمتر شد تا لوگو فضای بیشتری داشته باشد */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05); 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.uni-logo img { 
+    width: 90%; 
+    height: 90%; 
+    object-fit: contain; 
+    transform: scale(1.15); /* کمی بزرگنمایی خود عکس برای پر کردن بهتر کادر */
+}
+.edu-details h3 { color: #0f172a; font-size: 1.2rem; }
+.uni-name { color: #64748b; font-size: 1rem; margin-bottom: 0.5rem; }
+.gpa { color: #0284c7; font-size: 1.1rem; }
+.date { font-size: 0.9rem; color: #94a3b8; margin-top: 0.3rem; }
+
+/* پروژه‌ها */
+.projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+.project-card { background: #f8fafc; padding: 1.8rem; border-radius: 16px; border: 1px solid #e2e8f0; transition: transform 0.3s, box-shadow 0.3s; position: relative; overflow: hidden;}
+.project-card:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(0,0,0,0.08); border-color: #bae6fd;}
+.project-icon { font-size: 2.5rem; color: #3b82f6; margin-bottom: 1rem; opacity: 0.8;}
+.project-card h3 { color: #0f172a; margin-bottom: 0.8rem; }
+.project-card p { color: #475569; font-size: 0.95rem; margin-bottom: 1.5rem; }
+.tech-stack { display: flex; gap: 0.5rem; }
+.tech-stack span { font-size: 0.75rem; background: #e0f2fe; color: #0284c7; padding: 0.3rem 0.7rem; border-radius: 6px; font-weight: bold;}
+
+/* کلاس‌های جاوااسکریپت برای انیمیشن اسکرول */
+.reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+.reveal.active { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 900px) {
+    .container { flex-direction: column; }
+    .sidebar { width: 100%; position: static; }
+}
+
+/* دکمه دانلود پروژه */
+.download-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+    padding: 0.6rem 1rem;
+    background: #f0f9ff;
+    color: #0284c7;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    border: 1px solid #bae6fd;
+    width: 100%; /* دکمه هم‌عرض کارت می‌شود */
+}
+
+.download-btn i {
+    font-size: 1.1rem;
+}
+
+.download-btn:hover {
+    background: #e0f2fe;
+    color: #0369a1;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(2, 132, 199, 0.15);
+}
